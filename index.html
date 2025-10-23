@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodRescue - Surplus Food Donation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🥗 FoodRescue</h1>
+    <p>Connecting Donors and NGOs to Reduce Food Waste</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#donate">Donate Food</a>
+    <a href="#donations">View Donations</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome to FoodRescue</h2>
+    <p>
+      Our goal is to reduce food wastage by connecting restaurants, event organizers, and individuals 
+      with NGOs and shelters that can distribute surplus food to the needy.
+    </p>
+  </section>
+
+  <section id="donate">
+    <h2>Donate Surplus Food</h2>
+    <form id="donationForm">
+      <input type="text" id="donorName" placeholder="Your Name" required />
+      <input type="text" id="foodItem" placeholder="Food Item" required />
+      <input type="text" id="quantity" placeholder="Quantity (e.g., 10 plates)" required />
+      <input type="text" id="location" placeholder="Pickup Location" required />
+      <button type="submit">Add Donation</button>
+    </form>
+  </section>
+
+  <section id="donations">
+    <h2>Available Donations</h2>
+    <table id="donationTable">
+      <thead>
+        <tr>
+          <th>Donor</th>
+          <th>Food Item</th>
+          <th>Quantity</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@foodrescue.org</p>
+    <p>Phone: +91 98765 43210</p>
+  </section>
+
+  <footer>
+    <p>© 2025 FoodRescue | Designed for Sustainable Living</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
