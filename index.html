@@ -8,38 +8,70 @@
 </head>
 <body>
   <header>
-    <h1>🥗 FoodRescue</h1>
-    <p>Connecting Donors and NGOs to Reduce Food Waste</p>
+    <div class="logo">
+      <h1>🥗 FoodRescue</h1>
+      <p>Connecting Donors and NGOs to Reduce Food Waste</p>
+    </div>
+    <div class="user-controls">
+      <input type="text" id="username" placeholder="Enter your name" />
+      <button id="loginBtn">Login</button>
+      <button id="themeToggle">🌙</button>
+    </div>
   </header>
 
   <nav>
     <a href="#home">Home</a>
-    <a href="#donate">Donate Food</a>
-    <a href="#donations">View Donations</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#donate">Donate</a>
+    <a href="#donations">Donations</a>
     <a href="#contact">Contact</a>
   </nav>
 
-  <section id="home">
-    <h2>Welcome to FoodRescue</h2>
-    <p>
-      Our goal is to reduce food wastage by connecting restaurants, event organizers, and individuals 
-      with NGOs and shelters that can distribute surplus food to the needy.
-    </p>
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Together We Can End Food Waste</h2>
+      <p>Join our community of restaurants, event organizers, and individuals helping feed the hungry.</p>
+      <a href="#donate" class="btn">Donate Now</a>
+    </div>
   </section>
 
-  <section id="donate">
+  <section id="dashboard">
+    <h2>📊 Donation Statistics</h2>
+    <div class="stats">
+      <div class="stat-card">
+        <h3 id="totalDonations">0</h3>
+        <p>Total Donations</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="totalDonors">0</h3>
+        <p>Unique Donors</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="activeDonations">0</h3>
+        <p>Active Donations</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" class="form-section">
     <h2>Donate Surplus Food</h2>
     <form id="donationForm">
-      <input type="text" id="donorName" placeholder="Your Name" required />
       <input type="text" id="foodItem" placeholder="Food Item" required />
       <input type="text" id="quantity" placeholder="Quantity (e.g., 10 plates)" required />
       <input type="text" id="location" placeholder="Pickup Location" required />
-      <button type="submit">Add Donation</button>
+      <button type="submit" class="btn">Add Donation</button>
     </form>
   </section>
 
-  <section id="donations">
+  <section id="donations" class="table-section">
     <h2>Available Donations</h2>
+    <div class="filter-bar">
+      <input type="text" id="searchBox" placeholder="Search by food or donor..." />
+      <select id="filterLocation">
+        <option value="">All Locations</option>
+      </select>
+      <button id="downloadBtn" class="btn small">⬇️ Export CSV</button>
+    </div>
     <table id="donationTable">
       <thead>
         <tr>
@@ -47,22 +79,33 @@
           <th>Food Item</th>
           <th>Quantity</th>
           <th>Location</th>
+          <th>Time</th>
+          <th>Status</th>
         </tr>
       </thead>
       <tbody></tbody>
     </table>
   </section>
 
-  <section id="contact">
+  <section id="map">
+    <h2>📍 Donation Locations</h2>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4289479526184!2d78.3842!3d17.4477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93c95f970c7f%3A0x8f5b307933de0e93!2sHyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1617272475639!5m2!1sen!2sin"
+      width="90%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+  </section>
+
+  <section id="contact" class="contact-section">
     <h2>Contact Us</h2>
-    <p>Email: support@foodrescue.org</p>
-    <p>Phone: +91 98765 43210</p>
+    <p>Email: <a href="mailto:support@foodrescue.org">support@foodrescue.org</a></p>
+    <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
   </section>
 
   <footer>
-    <p>© 2025 FoodRescue | Designed for Sustainable Living</p>
+    <p>© 2025 FoodRescue | Designed for Sustainable Living 🌿</p>
   </footer>
 
+  <div id="toast"></div>
   <script src="script.js"></script>
 </body>
 </html>
